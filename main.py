@@ -7,6 +7,8 @@ from scena4 import run_scene4
 from scena5 import run_scene5
 from scena6 import run_scene6
 from scena7 import run_scene7
+from scena7_5 import run_scene7_5
+from scena8 import run_scene8
 
 # --- Główna konfiguracja ---
 SZEROKOSC_EKRANU = 2400
@@ -36,7 +38,12 @@ def main():
     run_scene6(screen, clock)
     time.sleep(2)
     run_scene7(screen, clock)
+    time.sleep(2)
+    run_scene7_5(screen, clock)
+    time.sleep(2)
+    run_scene8(screen, clock)
     time.sleep(4)
+
 
     print("Część główna prezentacji zakończona.")
     pygame.quit()
