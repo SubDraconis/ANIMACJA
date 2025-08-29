@@ -39,15 +39,13 @@ def load_code_text():
             code_text += f"# Błąd: Nie znaleziono pliku {filename}\n\n"
     return code_text, total_lines
 
-def run_scene7_5(screen, clock):
+def run_scene7_5(screen, clock, SZEROKOSC_EKRANU, WYSOKOSC_EKRANU):
     generate_qr_code()
     
     font_naglowek_glowny = pygame.font.Font("cour.ttf", 70)
     font_naglowek_sceny = pygame.font.Font("cour.ttf", 90)
     font_info = pygame.font.Font("cour.ttf", 42)
     font_kodu = pygame.font.Font("cour.ttf", 18)
-
-    SZEROKOSC_EKRANU, WYSOKOSC_EKRANU = screen.get_size()
 
     pow_naglowek_glowny = font_naglowek_glowny.render("Python: Siła, Elastyczność i Możliwości", True, KOLOR_NAGLOWKA)
     rect_naglowek_glowny = pow_naglowek_glowny.get_rect(center=(SZEROKOSC_EKRANU / 2, 80))
@@ -64,7 +62,8 @@ def run_scene7_5(screen, clock):
     pow_kodu.fill(CZARNY)
     for i, linia in enumerate(linie_kodu):
         pow_linii = font_kodu.render(linia, True, KOLOR_NAGLOWKA)
-        pow_kodu.blit(pow_linii, (50, i * wysokosc_linii))
+        rect_linii = pow_linii.get_rect(centerx=SZEROKOSC_EKRANU / 2, top=i * wysokosc_linii)
+        pow_kodu.blit(pow_linii, rect_linii)
 
     # Animacja przewijania
     scroll_y = WYSOKOSC_EKRANU
@@ -122,8 +121,10 @@ def run_scene7_5(screen, clock):
 
 if __name__ == '__main__':
     pygame.init()
-    screen = pygame.display.set_mode((2400, 1400)) # Używam Twojej rozdzielczości testowej
+    # Używam Twojej rozdzielczości testowej
+    szerokosc_ekranu, wysokosc_ekranu = 2400, 1400
+    screen = pygame.display.set_mode((szerokosc_ekranu, wysokosc_ekranu))
     clock = pygame.time.Clock()
-    run_scene7_5(screen, clock)
+    run_scene7_5(screen, clock, szerokosc_ekranu, wysokosc_ekranu)
     pygame.quit()
     quit()

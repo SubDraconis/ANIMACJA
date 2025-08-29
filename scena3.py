@@ -7,7 +7,7 @@ import random
 # --- Konfiguracja ---
 CZARNY = (0, 0, 0)
 KOLOR_TEKSTU = (255, 255, 255)
-KOLOR_NAGLOWKA = (180, 180, 180) # Lekko ciemniejszy zielony dla nagłówków
+KOLOR_NAGLOWKA = (180, 180, 180)
 
 class FallingLetter:
     """Klasa reprezentująca pojedynczą spadającą literę."""
@@ -40,14 +40,19 @@ class FallingLetter:
         text_surface = self.font.render(self.char, True, KOLOR_TEKSTU)
         screen.blit(text_surface, (self.x, self.y))
 
-def prepare_letters(text_lines, start_y, font, screen_width):
+def prepare_letters(text_lines, start_y, font, screen_width, align='center'):
     """Przygotowuje listę obiektów FallingLetter dla całego bloku tekstu."""
     all_letters = []
     current_y = start_y
     for line in text_lines:
         # Wyśrodkowanie linii tekstu
         total_width = font.size(line)[0]
-        current_x = (screen_width - total_width) / 2
+        if align == 'center':
+            current_x = (screen_width - total_width) / 2
+        elif align == 'left':
+            current_x = screen_width * 0.1
+        elif align == 'right':
+            current_x = screen_width * 0.9 - total_width
         for char in line:
             if char != ' ':
                 all_letters.append(FallingLetter(char, current_x, current_y, font))
@@ -55,22 +60,20 @@ def prepare_letters(text_lines, start_y, font, screen_width):
         current_y += font.get_height() + 10 # Odstęp między liniami
     return all_letters
 
-def run_scene3(screen, clock):
+def run_scene3(screen, clock, szerokosc_ekranu, wysokosc_ekranu):
     """Główna funkcja uruchamiająca animację dla Sceny 3."""
     font_naglowek_glowny = pygame.font.Font("cour.ttf", 70)
     font_naglowek_sceny = pygame.font.Font("cour.ttf", 90)
     font_tekst = pygame.font.Font("cour.ttf", 48)
 
-    SZEROKOSC_EKRANU, WYSOKOSC_EKRANU = 2400, 1400
-
     # --- Przygotowanie treści ---
     # Nagłówek główny (przeniesiony ze Sceny 2)
     pow_naglowek_glowny = font_naglowek_glowny.render("Python: Siła, Elastyczność i Możliwości", True, KOLOR_NAGLOWKA)
-    rect_naglowek_glowny = pow_naglowek_glowny.get_rect(center=(SZEROKOSC_EKRANU / 2, 80))
+    rect_naglowek_glowny = pow_naglowek_glowny.get_rect(center=(szerokosc_ekranu / 2, 80))
 
     # Tytuł tej sceny
     pow_naglowek_sceny = font_naglowek_sceny.render("Potęga i Prostota", True, KOLOR_TEKSTU)
-    rect_naglowek_sceny = pow_naglowek_sceny.get_rect(center=(SZEROKOSC_EKRANU / 2, 200))
+    rect_naglowek_sceny = pow_naglowek_sceny.get_rect(center=(szerokosc_ekranu / 2, 200))
     
     # Teksty do animacji
     teksty_lewe = [
@@ -84,10 +87,14 @@ def run_scene3(screen, clock):
         "Idealny język na start."
     ]
 
-    # Stworzenie obiektów liter do animacji
-    litery_lewe = prepare_letters(teksty_lewe, 400, font_tekst, SZEROKOSC_EKRANU / 2)
-    litery_prawe = prepare_letters(teksty_prawe, 400, font_tekst, SZEROKOSC_EKRANU + (SZEROKOSC_EKRANU / 2))
-    
+    # Wyśrodkowanie obu bloków tekstu względem ekranu
+    litery_lewe = prepare_letters(teksty_lewe, 400, font_tekst, szerokosc_ekranu / 2, align='center')
+    litery_prawe = prepare_letters(teksty_prawe, 400, font_tekst, szerokosc_ekranu / 2, align='center')
+    # Przesunięcie prawego bloku na prawą połowę ekranu
+    for litera in litery_prawe:
+        litera.target_x += szerokosc_ekranu / 2
+        litera.x += szerokosc_ekranu / 2
+
     wszystkie_litery = litery_lewe + litery_prawe
     random.shuffle(wszystkie_litery) # Mieszamy, aby spadały w losowej kolejności
 
@@ -124,8 +131,11 @@ def run_scene3(screen, clock):
 # Ta część pozwala na samodzielne testowanie Sceny 3
 if __name__ == '__main__':
     pygame.init()
-    screen = pygame.display.set_mode((2400, 1400))
+    info = pygame.display.Info()
+    szerokosc_ekranu = int(info.current_w * 0.8)
+    wysokosc_ekranu = int(info.current_h * 0.8)
+    screen = pygame.display.set_mode((szerokosc_ekranu, wysokosc_ekranu))
     clock = pygame.time.Clock()
-    run_scene3(screen, clock)
+    run_scene3(screen, clock, szerokosc_ekranu, wysokosc_ekranu)
     pygame.quit()
     quit()

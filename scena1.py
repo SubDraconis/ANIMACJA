@@ -71,10 +71,14 @@ def animate_text(ekran, font):
         if key_sound:
             key_sound.play()
 
-def run_scene1(screen, clock):
+def run_scene1(screen, clock, szerokosc_ekranu, wysokosc_ekranu):
     """Główna funkcja programu."""
     przygotuj_glos()
     font = pygame.font.Font("cour.ttf", 90)
+    tekst = font.render("Twój tekst", True, (255, 255, 255))
+    tekst_rect = tekst.get_rect(center=(szerokosc_ekranu // 2, wysokosc_ekranu // 2))
+    screen.blit(tekst, tekst_rect)
+    pygame.display.flip()
     pygame.mixer.music.load(PLIK_AUDIO)
     pygame.mixer.music.play()
     animate_text(screen, font)

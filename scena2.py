@@ -33,14 +33,11 @@ class Particle:
         size = max(1, int(self.lifespan / 15))
         pygame.draw.rect(screen, self.color, (self.x, self.y, size, size))
 
-def run_scene2(screen, clock):
+def run_scene2(screen, clock, szerokosc_ekranu, wysokosc_ekranu):
     """Główna funkcja uruchamiająca animację dla Sceny 2."""
     font_duzy = pygame.font.Font("cour.ttf", 120)
     font_maly = pygame.font.Font("cour.ttf", 70)
 
-    SZEROKOSC_EKRANU, WYSOKOSC_EKRANU = 2400, 1400
-
-    # Teksty do animacji
     tekst_witajcie = "Witajcie w "
     tekst_pythonie = "Pythonie"
     tekst_python = "Python"
@@ -50,12 +47,12 @@ def run_scene2(screen, clock):
     pow_witajcie = font_duzy.render(tekst_witajcie, True, KOLOR_TEKSTU)
     pow_pythonie = font_duzy.render(tekst_pythonie, True, KOLOR_TEKSTU)
     pow_python = font_duzy.render(tekst_python, True, KOLOR_TEKSTU)
-    
+
     # Wyśrodkowanie całości napisu "Witajcie w Pythonie"
     laczna_szerokosc = pow_witajcie.get_width() + pow_pythonie.get_width()
-    start_x_witajcie = (SZEROKOSC_EKRANU - laczna_szerokosc) / 2
+    start_x_witajcie = (szerokosc_ekranu - laczna_szerokosc) / 2
     start_x_pythonie = start_x_witajcie + pow_witajcie.get_width()
-    pos_y = (WYSOKOSC_EKRANU / 2) - 100 # Podniesione lekko w górę
+    pos_y = (wysokosc_ekranu / 2) - 100 # Podniesione lekko w górę
 
     # --- Faza 1: Przesunięcie napisu "Witajcie w" ---
     pos_x_witajcie_biezacy = start_x_witajcie
@@ -112,7 +109,7 @@ def run_scene2(screen, clock):
         screen.blit(pow_python_z_dwukropkiem, (start_x_pythonie, pos_y))
         
         pow_podtytul.set_alpha(alpha)
-        rect_podtytul = pow_podtytul.get_rect(center=(SZEROKOSC_EKRANU / 2, pos_y + 150))
+        rect_podtytul = pow_podtytul.get_rect(center=(szerokosc_ekranu / 2, pos_y + 150))
         screen.blit(pow_podtytul, rect_podtytul)
         
         pygame.display.flip()
@@ -123,20 +120,23 @@ def run_scene2(screen, clock):
 # Ta część pozwala na samodzielne testowanie Sceny 2
 if __name__ == '__main__':
     pygame.init()
-    screen = pygame.display.set_mode((1200*2, 700*2))
+    info = pygame.display.Info()
+    szerokosc_ekranu = int(info.current_w * 0.8)
+    wysokosc_ekranu = int(info.current_h * 0.8)
+    screen = pygame.display.set_mode((szerokosc_ekranu, wysokosc_ekranu))
     clock = pygame.time.Clock()
     
     # Symulacja stanu po Scenie 1
     font_sceny1 = pygame.font.Font("cour.ttf", 120)
     tekst_pocz = font_sceny1.render("Witajcie w Pythonie", True, KOLOR_TEKSTU)
-    rect_pocz = tekst_pocz.get_rect(center=(1200*2/2, 700*2/2 - 100))
+    rect_pocz = tekst_pocz.get_rect(center=(szerokosc_ekranu / 2, wysokosc_ekranu / 2 - 100))
     screen.fill(CZARNY)
     screen.blit(tekst_pocz, rect_pocz)
     pygame.display.flip()
     time.sleep(1) # Czekamy chwilę na tym napisie
 
     # Uruchomienie animacji Sceny 2
-    run_scene2(screen, clock)
+    run_scene2(screen, clock, szerokosc_ekranu, wysokosc_ekranu)
 
     pygame.quit()
     quit()
